@@ -106505,6 +106505,8 @@ MonoBehaviour:
   riddle: {fileID: 11400000, guid: 2f5732b9f54fb3445a1506c6357f4974, type: 2}
   input: {fileID: 1993824914}
   nextScene: 6 - Level4
+  rightSound: {fileID: 11400000, guid: cdf9e043215e92e48b3b867f54983e2a, type: 2}
+  wrongSound: {fileID: 11400000, guid: 2503dd5656d3c1c4295a1683144db710, type: 2}
 --- !u!1 &2043226510
 GameObject:
   m_ObjectHideFlags: 0

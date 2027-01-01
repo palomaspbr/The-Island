@@ -43,12 +43,27 @@
 - A build failed at first: URP's old Compatibility Mode was still on in `UniversalRenderPipelineGlobalSettings`. It is off now.
 - Added package: `com.unity.pipeline`, as in My-Game, so Claude can work in the open editor.
 
+## Sounds
+
+- Each sound effect is an asset in `Data/Sounds`: a clip and its volume. To change a sound, put another file in `Sounds` and choose it there.
+- **New sound:** Create > The Island > Sound Effect, then add a `SoundEffect` field to the script that needs it and call `Play()`.
+- `SoundPlayer` plays them. It is inside the `LevelManager` prefab and stays when the scene changes, so the click of Restart is not cut off.
+- Every menu button clicks because of `Button Sound` in the prefab `Menu Button`.
+- The files in `Sounds` were made by a script for this game, so they need no credits.
+- Shu has no footsteps on purpose: they could be confused with the taps of level 2.
+
+## Level 2 reset button
+
+`Reset Button` in the scene: when Shu steps on it, the taps start again from the first one. The word under it is `Data/Texts/Level 2 Reset`.
+
 ## Build for Windows
 
 File > Build Profiles > Windows > Build, into `Treasure Island/Builds/Windows` (git ignores `Builds`). For itch.io, zip what is inside that folder, without any folder whose name ends in `DoNotShip`.
 
 ## Checked
 
-- `RiddleTests` (12): solves each riddle from the sound, taps, tiles and texts in the scenes, in both languages.
+- `RiddleTests` (13): solves each riddle from the sound, taps, tiles and texts in the scenes, in both languages.
+- `SoundTests` (2): every scene can play sounds, and no sound is missing.
+- In Play mode: every new sound starts when it should, and the reset button, with real bumps and steps.
 - In Play mode: doors, barrel, wrong answers, typing, button, boat, ending, pause and both menus. Pictures of every scene.
 - A Windows build was made, and it opens on the main menu with no errors. It was not played to the end, and nobody has listened to the sounds.

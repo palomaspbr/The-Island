@@ -8,10 +8,21 @@ public class CheckAnswer : MonoBehaviour
     [SerializeField] private Riddle riddle;
     public TMP_InputField input;
     public string nextScene;
+    [SerializeField] private SoundEffect rightSound;
+    [SerializeField] private SoundEffect wrongSound;
 
     public void Answer()
     {
-        if (riddle.IsCorrect(input.text))
-            LevelManager.Instance.LoadScene(nextScene, "Fade");
+        // Leaving the box empty is not an answer.
+        if (string.IsNullOrWhiteSpace(input.text)) return;
+
+        if (!riddle.IsCorrect(input.text))
+        {
+            wrongSound.Play();
+            return;
+        }
+
+        rightSound.Play();
+        LevelManager.Instance.LoadScene(nextScene, "Fade");
     }
 }

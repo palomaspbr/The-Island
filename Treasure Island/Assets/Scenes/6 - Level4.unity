@@ -106173,6 +106173,8 @@ MonoBehaviour:
   riddle: {fileID: 11400000, guid: 9185fd6d9f071254e84fd94ec54fa5fa, type: 2}
   input: {fileID: 1993824914}
   nextScene: 7 - Level5
+  rightSound: {fileID: 11400000, guid: cdf9e043215e92e48b3b867f54983e2a, type: 2}
+  wrongSound: {fileID: 11400000, guid: 2503dd5656d3c1c4295a1683144db710, type: 2}
 --- !u!4 &1995529678 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4519005628774490802, guid: 3b2fb5f6a3b26b34fbf3500112af0a24, type: 3}

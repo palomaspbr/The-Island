@@ -45,7 +45,8 @@ public class TapCodeGame : MonoBehaviour
         return group % 2 == 0 ? 1 : 2;
     }
 
-    private void StartOver()
+    /// <summary>Goes back to the first tap of the message.</summary>
+    public void StartOver()
     {
         group = 0;
         tapsInGroup = 0;

@@ -7,6 +7,7 @@ public class DogScript : MonoBehaviour
     Vector2 velocity;
     Rigidbody2D rb;
     public Animator animator;
+    [SerializeField] private SoundEffect spinSound;
 
     void Start()
     {
@@ -21,7 +22,7 @@ public class DogScript : MonoBehaviour
             velocity.x = Input.GetAxisRaw("Horizontal");
             velocity.y = Input.GetAxisRaw("Vertical");
 
-            if (Input.GetKeyDown(KeyCode.Z)) animator.SetTrigger("Attack");
+            if (Input.GetKeyDown(KeyCode.Z)) Spin();
         }
 
         UpdateAnimation();
@@ -34,6 +35,12 @@ public class DogScript : MonoBehaviour
         // Without the clamp, walking diagonally is 41% faster than walking straight.
         Vector2 step = Vector2.ClampMagnitude(velocity, 1f) * movSpeed * Time.fixedDeltaTime;
         rb.MovePosition(rb.position + step);
+    }
+
+    void Spin()
+    {
+        animator.SetTrigger("Attack");
+        spinSound.Play();
     }
 
     void UpdateAnimation()

@@ -26,3 +26,19 @@ Details: `docs/game.md`. Not checked: the sounds by ear, and a whole game with a
 
 - [x] Build and zip it: `Treasure Island/Builds/The-Island-Windows.zip` (git ignores it). Checked: the game inside the zip opens on the main menu with no errors, and has the new short link.
 - [ ] The user plays it once and uploads it to itch.io.
+
+## More sound effects (2027-01-01)
+
+- [x] Menu buttons (click), spin (whoosh), right answer, wrong answer, boat (splash). No footsteps: they could be confused with the taps of level 2. The sounds of the riddles stay as they are.
+- [x] New Windows build with them.
+
+## Notes from the user's board (2027-01-01)
+
+- [x] Accept capital letters in the answers (done before, covered by a test).
+- [x] Reset button in level 2, to hear the taps from the start.
+
+## Take the old riddle page offline (2027-01-01)
+
+- [x] The user took the GitLab page offline. Checked: it asks for a login.
+- [ ] The GitLab project itself is still public. The user can make it private.
+- [ ] Until the new build is on itch.io, the version there sends players of level 5 to the page that is offline.

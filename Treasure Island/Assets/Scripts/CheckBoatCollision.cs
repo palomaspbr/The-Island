@@ -6,6 +6,8 @@ public class CheckBoatCollision : MonoBehaviour
 {
     private const float SecondsBeforeLeaving = 1.5f;
 
+    [SerializeField] private SoundEffect splashSound;
+
     private bool isShuOnBoat;
     private bool isLeaving;
 
@@ -34,6 +36,7 @@ public class CheckBoatCollision : MonoBehaviour
     {
         isLeaving = true;
         GameProgress.CanLeaveIsland = false;
+        splashSound.Play();
         yield return new WaitForSeconds(SecondsBeforeLeaving);
         LevelManager.Instance.LoadScene("8 - Final", "Fade");
     }

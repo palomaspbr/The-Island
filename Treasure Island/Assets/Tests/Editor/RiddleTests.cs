@@ -55,6 +55,22 @@ public class RiddleTests
     }
 
     [Test]
+    public void Level2_ResetGoesBackToTheFirstTap()
+    {
+        Open("4 - Level2", Language.English);
+        TapCodeGame game = Object.FindFirstObjectByType<TapCodeGame>();
+
+        int firstTaps = 0;
+        while (game.Bump(1)) firstTaps++;
+        Assert.IsTrue(game.Bump(2), "The second wall comes after the first.");
+
+        game.StartOver();
+        Assert.IsFalse(game.Bump(2), "After a reset, the first wall comes first.");
+        for (int tap = 0; tap < firstTaps; tap++) Assert.IsTrue(game.Bump(1));
+        Assert.IsFalse(game.Bump(1));
+    }
+
+    [Test]
     public void Level3_BarrelsInOrderShowTheAnswer([Values] Language language)
     {
         Riddle riddle = Open("5 - Level3", language);
