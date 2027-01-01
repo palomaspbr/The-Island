@@ -19,4 +19,5 @@ Details: `docs/game.md`. Not checked: the sounds by ear, and a whole game with a
 ## Riddle page of level 5 on the user's own domain (2027-01-01)
 
 - [x] Copy the page to the user's website (repository MyWebsite). Checked: the live page is the same as the old one.
-- [ ] The user changes where the short link goes. The game doesn't change: it only has the short link.
+- [x] The user made a new short link to it. Level 5 shows the new name, on one line. Checked: the link opens the page, a picture of the level after 13 spins, and the tests.
+- [ ] Copies of the game made before this show the old name, which still goes to the old page. The user decides if they publish a new build.
