@@ -85,3 +85,8 @@ desktop.ini
 
 # Crashlytics generated file
 crashlytics-build.properties
+
+# Claude: riddle answers and helper scripts stay on this computer
+.claude/docs/*.local.md
+.claude/tools/
+*.slnx
