@@ -90,3 +90,6 @@ crashlytics-build.properties
 .claude/docs/*.local.md
 .claude/tools/
 *.slnx
+
+# Each person's own editor windows and searches
+[Uu]ser[Ss]ettings/

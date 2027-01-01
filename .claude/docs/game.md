@@ -1,0 +1,50 @@
+# How the game is put together
+
+## Languages
+
+- `GameLanguage` keeps the choice (`PlayerPrefs`, key `language`). The first time, it follows the language of the computer: Portuguese, or English for everything else.
+- **New text:** Create > The Island > Localized Text, fill in both languages, then add `Localized Label` to a TextMesh Pro text and choose it.
+- **Something drawn in the scene** (tiles, pictures): make one object for each language and put `Language Objects` on their parent. Level 4 and the ending work like this.
+- **Sound:** the button of level 1 has one clip for each language.
+
+## Riddles
+
+- Each level has a `Riddle` in `Data/Riddles` with the SHA-256 of both answers. Hash them in small letters, without spaces around them.
+- Level 2 reads its taps from `Level 2 Tap Code`: row, column, row, column...
+- The English riddles are solved the same way, in the same order, as the Portuguese ones. Only the words differ, and together they make the same sentence. Level 5 and its web page work for both.
+- The answers are in `riddles.local.md`, only on the user's computer, because this repository is public.
+
+## Menus
+
+- `Prefabs/Menu Button` is every button of the game. Change its look there.
+- Main menu: scene `MainMenu`, object `Title Menu`. Pause menu: prefab `MainManuManager`.
+- Play and Restart forget the progress. There is no Continue button.
+
+## Bugs fixed (2027-01-01)
+
+| Bug | Cause |
+|---|---|
+| A scene could load two or more times | Nothing stopped a second answer, door or spin during the fade |
+| Typing an answer moved and spun Shu | A, S, D and Z are letters of the answers and also keys of the game. `GameInput` decides now |
+| Answers in capitals were refused | The text was compared exactly, but Morse and tap code have no capitals |
+| Level 5 played its sound in every frame | It checked "13 spins" in every frame, not at the 13th spin |
+| Two Morse messages at once | The button could be pressed again while playing |
+| Walking diagonally was 41% faster | The two directions were added without a limit |
+| Music faded at a different speed on each computer, and never finished | It was lowered by a step in each frame, and waited for an exact volume |
+| New scenes appeared without a fade, and DOTween reported errors | The fade to the game ran in the old scene, which was already gone |
+| Clicks on the pause menu also hit the barrels behind it | `OnMouseDown` doesn't know about menus. They check for the pause now |
+| Thin green and brown lines between tiles | Neighbors in the tile sheet showed at the edges. A sprite atlas keeps them apart |
+
+## Upgrade: 2021.3.17f1 to 6000.3.10f1
+
+- The old version was not installed any more. This is the one My-Game uses.
+- All text turned into solid blocks: the project had the shaders of the old TextMesh Pro. The new ones were imported with TMP's own importer.
+- Unity re-saved the scenes in a new format, so their diffs are long. The tiles of `2 - Island` were compared with the old file: the same.
+- A build failed at first: URP's old Compatibility Mode was still on in `UniversalRenderPipelineGlobalSettings`. It is off now.
+- Added package: `com.unity.pipeline`, as in My-Game, so Claude can work in the open editor.
+
+## Checked
+
+- `RiddleTests` (12): solves each riddle from the sound, taps, tiles and texts in the scenes, in both languages.
+- In Play mode: doors, barrel, wrong answers, typing, button, boat, ending, pause and both menus. Pictures of every scene.
+- A Windows build was made, and it opens on the main menu with no errors. It was not played to the end, and nobody has listened to the sounds.
