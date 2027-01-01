@@ -14,6 +14,9 @@ public class SoundTests
             EditorSceneManager.OpenScene(scene.path);
             Assert.AreEqual(1, Find<SoundPlayer>().Length, "Sound players in " + scene.path);
 
+            foreach (AudioSource source in Find<AudioSource>())
+                Assert.IsNotNull(source.GetComponent<VolumeFollower>(), $"{scene.path}: {source.name} ignores the volume of the menus.");
+
             foreach (MonoBehaviour script in Find<MonoBehaviour>())
                 AssertSoundsAreFilled(script, scene.path);
         }

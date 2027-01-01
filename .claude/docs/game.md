@@ -33,6 +33,7 @@
 | Music faded at a different speed on each computer, and never finished | It was lowered by a step in each frame, and waited for an exact volume |
 | New scenes appeared without a fade, and DOTween reported errors | The fade to the game ran in the old scene, which was already gone |
 | Clicks on the pause menu also hit the barrels behind it | `OnMouseDown` doesn't know about menus. They check for the pause now |
+| An invisible block on the grass of the island | Two plain grass tiles were on the layer that blocks Shu |
 | Thin green and brown lines between tiles | Neighbors in the tile sheet showed at the edges. A sprite atlas keeps them apart |
 
 ## Upgrade: 2021.3.17f1 to 6000.3.10f1
@@ -52,6 +53,20 @@
 - The files in `Sounds` were made by a script for this game, so they need no credits.
 - Shu has no footsteps on purpose: they could be confused with the taps of level 2.
 
+## Volume
+
+- `GameVolume` keeps the two volumes (`PlayerPrefs`): music and sound effects. The sounds of the riddles count as effects.
+- Every `AudioSource` needs a `Volume Follower`. The volume set in the `AudioSource` is the loudest it gets. `SoundTests` finds the ones without it.
+- The music slider starts in the middle, so the player can also make the music louder.
+- The slider of both menus is the prefab `Volume Slider`.
+
+## Cave doors
+
+- Island: `Cave Entrance`, inside `LevelMoveForward`, appears when the barrel opens. Its picture is `Tileset/Cave entrance.png`, drawn for this game.
+- Levels: the prefab `Cave Exit` has the doorway, two torches and a solid wall, made with the dungeon tiles. `Level_Move_Back` is in the doorway.
+- Do not move the plants on the grass of the island: a riddle needs them (see `riddles.local.md`).
+- After changing tiles of the layer `Stuff`, turn its `Tilemap Collider 2D` off and on before saving. Otherwise the old shape stays in the scene and blocks Shu.
+
 ## Level 2 reset button
 
 `Reset Button` in the scene: when Shu steps on it, the taps start again from the first one. The word under it is `Data/Texts/Level 2 Reset`.
@@ -64,6 +79,7 @@ File > Build Profiles > Windows > Build, into `Treasure Island/Builds/Windows` (
 
 - `RiddleTests` (13): solves each riddle from the sound, taps, tiles and texts in the scenes, in both languages.
 - `SoundTests` (2): every scene can play sounds, and no sound is missing.
+- In Play mode: Shu walks out of every level, into the cave and over the old invisible block. The sliders change the volume, also in the next scene.
 - In Play mode: every new sound starts when it should, and the reset button, with real bumps and steps.
 - In Play mode: doors, barrel, wrong answers, typing, button, boat, ending, pause and both menus. Pictures of every scene.
 - A Windows build was made, and it opens on the main menu with no errors. It was not played to the end, and nobody has listened to the sounds.

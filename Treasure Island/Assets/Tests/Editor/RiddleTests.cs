@@ -29,7 +29,7 @@ public class RiddleTests
         string field = GameLanguage.Choose("_audioClip", "_audioClipEnglish");
         string path = AssetDatabase.GetAssetPath(button.FindProperty(field).objectReferenceValue);
 
-        Assert.IsTrue(riddle.IsCorrect(MorseReader.Read(path)));
+        AssertAccepted(riddle, MorseReader.Read(path));
     }
 
     [Test]
@@ -51,7 +51,7 @@ public class RiddleTests
         const string alphabet = "abcdefghijlmnopqrstuvwxyz"; // K shares the place of C
         StringBuilder word = new StringBuilder();
         for (int i = 0; i < taps.Count; i += 2) word.Append(alphabet[(taps[i] - 1) * 5 + taps[i + 1] - 1]);
-        Assert.IsTrue(riddle.IsCorrect(word.ToString()));
+        AssertAccepted(riddle, word.ToString());
     }
 
     [Test]
@@ -84,7 +84,7 @@ public class RiddleTests
 
         SerializedObject label = new SerializedObject(barrels.fim.GetComponent<LocalizedLabel>());
         LocalizedText text = (LocalizedText)label.FindProperty("text").objectReferenceValue;
-        Assert.IsTrue(riddle.IsCorrect(text.Current));
+        AssertAccepted(riddle, text.Current);
     }
 
     [Test]
@@ -95,7 +95,7 @@ public class RiddleTests
         Tilemap tilemap = Object.FindObjectsByType<Tilemap>(FindObjectsInactive.Include, FindObjectsSortMode.None)
             .Single(candidate => candidate.name == map);
 
-        Assert.IsTrue(riddle.IsCorrect(MicroQrReader.Read(tilemap)));
+        AssertAccepted(riddle, MicroQrReader.Read(tilemap));
     }
 
     [Test]
@@ -143,6 +143,12 @@ public class RiddleTests
         EditorSceneManager.OpenScene($"Assets/Scenes/{scene}.unity");
         SerializedObject check = new SerializedObject(Object.FindFirstObjectByType<CheckAnswer>(FindObjectsInactive.Include));
         return (Riddle)check.FindProperty("riddle").objectReferenceValue;
+    }
+
+    private static void AssertAccepted(Riddle riddle, string answer)
+    {
+        Assert.IsTrue(riddle.IsCorrect(answer), "The answer in small letters.");
+        Assert.IsTrue(riddle.IsCorrect(answer.ToUpperInvariant()), "The answer in capitals.");
     }
 
     private static string Letters(GameObject label)

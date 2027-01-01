@@ -12,7 +12,7 @@ Playable in Portuguese and English. Each language has its own answers.
 | Z | Spin |
 | Mouse | Click things, choose the answer box |
 | Enter | Send the answer |
-| Esc | Pause: resume, restart, main menu, language, quit |
+| Esc | Pause: resume, restart, main menu, language, volume, quit |
 
 Capital letters don't matter in the answers.
 
@@ -26,6 +26,7 @@ Open the folder `Treasure Island` with Unity 6000.3.10f1, then play the scene `A
 |---|---|
 | `Scenes` | The game, in the order of their numbers, and the main menu |
 | `Data/Texts` | Every text, in both languages |
+| `Data/Sounds` | The sound effects and how loud each one is |
 | `Data/Riddles` | The answers of each level, as SHA-256 |
 | `Enigmas` | Sounds and pictures of the riddles |
 | `Scripts` | The code |

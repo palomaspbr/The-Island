@@ -42,3 +42,11 @@ Details: `docs/game.md`. Not checked: the sounds by ear, and a whole game with a
 - [x] The user took the GitLab page offline. Checked: it asks for a login.
 - [ ] The GitLab project itself is still public. The user can make it private.
 - [ ] Until the new build is on itch.io, the version there sends players of level 5 to the page that is offline.
+
+## Codes, capitals and cave doors (2027-01-01)
+
+- [x] Check the code of level 4 in both languages. Both were read by another program (ZXing) from pictures of the running game. They are light on dark, like the original, so simple scanners need the colors inverted.
+- [x] Make sure the answers accept capital letters, in every level.
+- [x] Tidy the tiles: nicer entrances and exits of the caves.
+- [x] Island: remove the two grass tiles on the layer `Stuff` that blocked Shu and could not be seen (from the original scene, by mistake).
+- [x] Volume sliders for the music and for the sound effects, in the menus.

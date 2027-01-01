@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6287730510382793837}
   - component: {fileID: 3281804864728225126}
   - component: {fileID: 4849025303960761658}
+  - component: {fileID: 864543206273088805}
   m_Layer: 0
   m_Name: Sound Effects
   m_TagString: Untagged
@@ -142,6 +143,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 366b45451a457f14bb390e86cb882aed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundPlayer
+--- !u!114 &864543206273088805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5577527153674698772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da515e5487f5f3041bad8abaa181f8c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeFollower
+  kind: 1
 --- !u!1 &8231633658892345650
 GameObject:
   m_ObjectHideFlags: 0
