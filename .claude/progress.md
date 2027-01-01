@@ -21,3 +21,8 @@ Details: `docs/game.md`. Not checked: the sounds by ear, and a whole game with a
 - [x] Copy the page to the user's website (repository MyWebsite). Checked: the live page is the same as the old one.
 - [x] The user made a new short link to it. Level 5 shows the new name, on one line. Checked: the link opens the page, a picture of the level after 13 spins, and the tests.
 - [ ] Copies of the game made before this show the old name, which still goes to the old page. The user decides if they publish a new build.
+
+## Windows build for itch.io (2027-01-01)
+
+- [x] Build and zip it: `Treasure Island/Builds/The-Island-Windows.zip` (git ignores it). Checked: the game inside the zip opens on the main menu with no errors, and has the new short link.
+- [ ] The user plays it once and uploads it to itch.io.

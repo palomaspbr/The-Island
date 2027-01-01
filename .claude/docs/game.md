@@ -43,6 +43,10 @@
 - A build failed at first: URP's old Compatibility Mode was still on in `UniversalRenderPipelineGlobalSettings`. It is off now.
 - Added package: `com.unity.pipeline`, as in My-Game, so Claude can work in the open editor.
 
+## Build for Windows
+
+File > Build Profiles > Windows > Build, into `Treasure Island/Builds/Windows` (git ignores `Builds`). For itch.io, zip what is inside that folder, without any folder whose name ends in `DoNotShip`.
+
 ## Checked
 
 - `RiddleTests` (12): solves each riddle from the sound, taps, tiles and texts in the scenes, in both languages.
