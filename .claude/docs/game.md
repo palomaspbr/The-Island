@@ -2,7 +2,7 @@
 
 ## Languages
 
-- `GameLanguage` keeps the choice (`PlayerPrefs`, key `language`). The first time, it follows the language of the computer: Portuguese, or English for everything else.
+- `GameLanguage` keeps the choice (`PlayerPrefs`, key `language`). The first time, the game is in English (`Default`).
 - **New text:** Create > The Island > Localized Text, fill in both languages, then add `Localized Label` to a TextMesh Pro text and choose it.
 - **Something drawn in the scene** (tiles, pictures): make one object for each language and put `Language Objects` on their parent. Level 4 and the ending work like this.
 - **Sound:** the button of level 1 has one clip for each language.

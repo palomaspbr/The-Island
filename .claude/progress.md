@@ -50,3 +50,7 @@ Details: `docs/game.md`. Not checked: the sounds by ear, and a whole game with a
 - [x] Tidy the tiles: nicer entrances and exits of the caves.
 - [x] Island: remove the two grass tiles on the layer `Stuff` that blocked Shu and could not be seen (from the original scene, by mistake).
 - [x] Volume sliders for the music and for the sound effects, in the menus.
+
+## Start in English (2027-01-01)
+
+- [x] The game starts in English on every computer, until the player changes it. New Windows build.

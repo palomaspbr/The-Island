@@ -5,12 +5,13 @@ using UnityEngine;
 public static class GameLanguage
 {
     private const string SaveKey = "language";
+    private const Language Default = Language.English;
 
     public static event Action Changed;
 
     public static Language Current
     {
-        get => (Language)PlayerPrefs.GetInt(SaveKey, (int)SystemDefault());
+        get => (Language)PlayerPrefs.GetInt(SaveKey, (int)Default);
         set
         {
             if (value == Current) return;
@@ -29,10 +30,5 @@ public static class GameLanguage
     public static void Toggle()
     {
         Current = Choose(Language.English, Language.Portuguese);
-    }
-
-    private static Language SystemDefault()
-    {
-        return Application.systemLanguage == SystemLanguage.Portuguese ? Language.Portuguese : Language.English;
     }
 }
