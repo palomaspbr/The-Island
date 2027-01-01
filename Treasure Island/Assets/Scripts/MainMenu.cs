@@ -1,10 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>The buttons of the pause menu.</summary>
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField] private string titleScene = "MainMenu";
+    [SerializeField] private string restartScene = "1 - Beach";
+
     public void Quit()
     {
         Application.Quit();
@@ -12,10 +14,18 @@ public class MainMenu : MonoBehaviour
 
     public void Restart()
     {
-        SceneManager.LoadScene("1 - Beach");
-        PlayerPrefs.SetInt("barrel", 0);
-        PlayerPrefs.SetInt("canWin", 0);
-        Time.timeScale = 1;
+        GameProgress.Reset();
+        Leave(restartScene);
     }
 
+    public void GoToTitle()
+    {
+        Leave(titleScene);
+    }
+
+    private static void Leave(string scene)
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(scene);
+    }
 }

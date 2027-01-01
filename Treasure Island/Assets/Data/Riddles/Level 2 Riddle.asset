@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46c8acfba61413e4bb411d8d08717f8c, type: 3}
+  m_Name: Level 2 Riddle
+  m_EditorClassIdentifier: Assembly-CSharp::Riddle
+  portugueseAnswerHash: e9cc78545c44130cef568c807445b11f05badf822a1a375f5cbadacd29bdbb84
+  englishAnswerHash: a5a2729ffa0eeacc15323a9168807c72d18d1cb375dbde899c44d6803dad2b19

@@ -1,13 +1,13 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>Keeps the camera on the player.</summary>
 public class CameraFollow : MonoBehaviour
 {
-    public Transform camera;
+    public new Transform camera;
     public Transform player;
 
-    void Update()
+    // After the player has moved in this frame, so the camera is never one frame behind.
+    void LateUpdate()
     {
         camera.position = new Vector3(player.position.x, player.position.y, camera.position.z);
     }

@@ -1,37 +1,53 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Level 2: each bump on the right wall is one tap of the message. Wall 1 taps the rows and wall 2 the columns,
+/// so Shu has to change walls every time the current one goes silent.
+/// </summary>
 public class TapCodeGame : MonoBehaviour
 {
-    public AudioSource audio;
+    public AudioSource audioSource;
     public AudioClip clip;
+    [Tooltip("The word to tap (Assets/Data/Riddles).")]
+    [SerializeField] private TapCodeMessage message;
 
-    private int current;
+    private int group;
+    private int tapsInGroup;
 
-    void Start()
+    private void OnEnable()
     {
-        current = 0;
+        GameLanguage.Changed += StartOver;
     }
 
-    public void Wall1()
+    private void OnDisable()
     {
-        if (current == 0 || current == 1 || current == 10 || current == 11 || current == 12 || current == 13 || current == 18 || current == 19 || current == 20 || current == 21 || current == 4 || current == 5 || current == 16)
+        GameLanguage.Changed -= StartOver;
+    }
+
+    /// <summary>Returns true when the bump made a tap.</summary>
+    public bool Bump(int wall)
+    {
+        int[] taps = message.Current;
+        if (group >= taps.Length || wall != WallOf(group)) return false;
+
+        audioSource.PlayOneShot(clip);
+        tapsInGroup++;
+        if (tapsInGroup == taps[group])
         {
-            audio.PlayOneShot(clip);
-            current += 1;
+            group++;
+            tapsInGroup = 0;
         }
+        return true;
     }
 
-    public void Wall2()
+    private static int WallOf(int group)
     {
-        if (current == 2 || current == 3 || current == 14 || current == 15 || current == 22 || current == 23 || current == 6 || current == 7 || current == 8 || current == 9 || current == 17)
-        {
-            audio.PlayOneShot(clip);
-            current += 1;
-        }
-
+        return group % 2 == 0 ? 1 : 2;
     }
 
-
+    private void StartOver()
+    {
+        group = 0;
+        tapsInGroup = 0;
+    }
 }

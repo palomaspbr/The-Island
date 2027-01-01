@@ -1,7 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>A wall of level 2: tells the tap code when Shu bumps into it.</summary>
 public class ActivateTapCode : MonoBehaviour
 {
     public int wall;
@@ -9,15 +8,6 @@ public class ActivateTapCode : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-        if (col.gameObject.tag == "Player")
-        {
-            Debug.Log("Colidiu");
-
-            if (wall == 1)
-                tap.Wall1();
-
-            if (wall == 2)
-                tap.Wall2();
-        }
+        if (col.CompareTag("Player")) tap.Bump(wall);
     }
 }

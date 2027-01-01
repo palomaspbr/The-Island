@@ -1,33 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
-using System.Security.Cryptography;
-using System.Text;
+using UnityEngine;
 
+/// <summary>Opens the next level when the right answer is typed. Call Answer from the input field's On End Edit.</summary>
 public class CheckAnswer : MonoBehaviour
 {
-    [SerializeField] private string answer;
+    [Tooltip("The answers of this level (Assets/Data/Riddles).")]
+    [SerializeField] private Riddle riddle;
     public TMP_InputField input;
     public string nextScene;
 
     public void Answer()
     {
-        string text = sha256(input.text);
-        if (text == answer)
+        if (riddle.IsCorrect(input.text))
             LevelManager.Instance.LoadScene(nextScene, "Fade");
-    }
-
-    static string sha256(string randomString)
-    {
-        var crypt = new System.Security.Cryptography.SHA256Managed();
-        var hash = new System.Text.StringBuilder();
-        byte[] crypto = crypt.ComputeHash(Encoding.UTF8.GetBytes(randomString));
-        foreach (byte theByte in crypto)
-        {
-            hash.Append(theByte.ToString("x2"));
-        }
-        return hash.ToString();
     }
 }

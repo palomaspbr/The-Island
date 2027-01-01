@@ -1,75 +1,69 @@
 using System.Collections;
-using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Linq;
 
+/// <summary>Changes scenes with a fade, and fades the music with it. Each scene has its own.</summary>
 public class LevelManager : MonoBehaviour
 {
+    private const float MusicFadeSeconds = 1f;
+
     public static LevelManager Instance;
 
     public GameObject transitionsContainer;
 
-    private SceneTransition[] transitions;
+    [Tooltip("Off in the intro, which controls the fade itself.")]
+    public bool fadeInOnStart = true;
 
     public bool HasMusic = false;
-
     public GameObject musica;
-    private AudioSource audio;
-    private bool isTransistioning;
 
-    private void Awake(){
-        /*if(Instance == null){
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else{
-            Destroy(gameObject);
-        }*/
+    private SceneTransition[] transitions;
+    private bool isLoading;
 
+    private void Awake()
+    {
         Instance = this;
-
-        if (HasMusic)
-        {
-            audio = musica.GetComponent<AudioSource>();
-        }
-    }
-
-    private void Start(){
         transitions = transitionsContainer.GetComponentsInChildren<SceneTransition>();
     }
 
-    public void LoadScene(string sceneName, string transitionName){
+    private void Start()
+    {
+        if (fadeInOnStart) StartCoroutine(transitions[0].AnimateTransitionOut());
+    }
+
+    public void LoadScene(string sceneName, string transitionName)
+    {
+        // A door, an answer and the boat can all ask more than once before the scene changes.
+        if (isLoading) return;
+        isLoading = true;
+
+        StopAllCoroutines();
         StartCoroutine(LoadSceneAsync(sceneName, transitionName));
     }
 
-    private IEnumerator LoadSceneAsync(string sceneName, string transitionName){
+    private IEnumerator LoadSceneAsync(string sceneName, string transitionName)
+    {
         SceneTransition transition = transitions.First(t => t.name == transitionName);
         AsyncOperation scene = SceneManager.LoadSceneAsync(sceneName);
         scene.allowSceneActivation = false;
 
-        if (HasMusic)
-        {
-            isTransistioning = true;
-        }
+        if (HasMusic) StartCoroutine(FadeMusicOut(musica.GetComponent<AudioSource>()));
 
         yield return transition.AnimateTransitionIn();
 
+        // The next scene starts black and fades in by itself.
         scene.allowSceneActivation = true;
-        yield return transition.AnimateTransitionOut();
     }
 
-    private void Update()
+    private static IEnumerator FadeMusicOut(AudioSource music)
     {
-        if (isTransistioning)
+        float volume = music.volume;
+        for (float time = 0; time < MusicFadeSeconds; time += Time.deltaTime)
         {
-            audio.volume -= 0.01f;
-            if(audio.volume == 0.005f)
-            {
-                isTransistioning = false;
-
-            }
+            music.volume = Mathf.Lerp(volume, 0f, time / MusicFadeSeconds);
+            yield return null;
         }
+        music.volume = 0f;
     }
-
 }

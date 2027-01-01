@@ -1,35 +1,40 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>Takes Shu to the final scene when they spin on the boat after solving the last riddle.</summary>
 public class CheckBoatCollision : MonoBehaviour
 {
-    private bool canWin;
+    private const float SecondsBeforeLeaving = 1.5f;
 
-    public void OnTriggerEnter2D(Collider2D collision)
+    private bool isShuOnBoat;
+    private bool isLeaving;
+
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if(PlayerPrefs.GetInt("canWin") == 1)
-            canWin = true;
+        if (other.CompareTag("Player")) isShuOnBoat = true;
     }
 
-    public void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D other)
     {
-        canWin = false;
+        if (other.CompareTag("Player")) isShuOnBoat = false;
     }
 
     private void Update()
     {
-        if (canWin && Input.GetKeyDown(KeyCode.Z))
+        // Spinning means pressing Z many times: only the first one may start the trip.
+        if (isLeaving || !isShuOnBoat || !GameProgress.CanLeaveIsland) return;
+
+        if (GameInput.KeysControlShu && Input.GetKeyDown(KeyCode.Z))
         {
             StartCoroutine(WaitAndTransition());
         }
     }
 
-    IEnumerator WaitAndTransition()
+    private IEnumerator WaitAndTransition()
     {
-        PlayerPrefs.SetInt("canWin", 0);
-        yield return new WaitForSeconds(1.5f);
+        isLeaving = true;
+        GameProgress.CanLeaveIsland = false;
+        yield return new WaitForSeconds(SecondsBeforeLeaving);
         LevelManager.Instance.LoadScene("8 - Final", "Fade");
     }
 }

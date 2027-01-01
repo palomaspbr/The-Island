@@ -1,24 +1,16 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>Opens and closes the pause menu with Esc, and stops time while it is open.</summary>
 public class MainMenuManager : MonoBehaviour
 {
     public GameObject mainMenu;
 
-    void ActivateOrDeactivate()
+    public void ActivateOrDeactivate()
     {
         mainMenu.SetActive(!mainMenu.activeSelf);
-        if (mainMenu.activeSelf)
-        {
-            Time.timeScale = 0;
-        }
-        if (!mainMenu.activeSelf)
-        {
-            Time.timeScale = 1;
-        }
+        Time.timeScale = mainMenu.activeSelf ? 0 : 1;
     }
-    
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))

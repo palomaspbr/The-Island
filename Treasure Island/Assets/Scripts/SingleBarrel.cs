@@ -1,39 +1,43 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>The barrel that hides the way to the levels. It stays open for the rest of the game.</summary>
 public class SingleBarrel : MonoBehaviour
 {
-    private AudioSource audio;
+    private const float SecondsBeforeOpening = .7f;
+
+    private AudioSource audioSource;
     public AudioClip clip;
     public GameObject text;
     public GameObject levelMoveForward;
 
     void Start()
     {
-        audio = GetComponent<AudioSource>();
-        if(PlayerPrefs.GetInt("barrel") == 1)
-        {
-            this.gameObject.SetActive(false);
-            text.SetActive(false);
-            levelMoveForward.SetActive(true);
-        }
+        audioSource = GetComponent<AudioSource>();
+        if (GameProgress.BarrelOpened) Open();
     }
 
     void OnMouseDown()
     {
-        audio.PlayOneShot(clip);
+        // This also fires when the click was on the pause menu in front of the barrel.
+        if (GameInput.IsPaused) return;
+
+        audioSource.PlayOneShot(clip);
         StartCoroutine(Wait());
     }
 
     IEnumerator Wait()
     {
-        Collider2D col = this.transform.GetComponent<Collider2D>();
-        col.enabled = false;
-        yield return new WaitForSeconds(.7f);
-        this.gameObject.SetActive(false);
-        PlayerPrefs.SetInt("barrel", 1);
+        GetComponent<Collider2D>().enabled = false;
+        yield return new WaitForSeconds(SecondsBeforeOpening);
+        GameProgress.BarrelOpened = true;
+        Open();
+    }
+
+    private void Open()
+    {
         text.SetActive(false);
         levelMoveForward.SetActive(true);
+        gameObject.SetActive(false);
     }
 }

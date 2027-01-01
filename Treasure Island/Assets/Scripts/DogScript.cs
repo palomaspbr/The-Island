@@ -1,10 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>Moves Shu with the arrows and spins them with Z.</summary>
 public class DogScript : MonoBehaviour
 {
-
     public float movSpeed;
     Vector2 velocity;
     Rigidbody2D rb;
@@ -18,33 +16,33 @@ public class DogScript : MonoBehaviour
     void Update()
     {
         velocity = Vector2.zero;
-        velocity.x = Input.GetAxisRaw("Horizontal");
-        velocity.y = Input.GetAxisRaw("Vertical");
+        if (GameInput.KeysControlShu)
+        {
+            velocity.x = Input.GetAxisRaw("Horizontal");
+            velocity.y = Input.GetAxisRaw("Vertical");
+
+            if (Input.GetKeyDown(KeyCode.Z)) animator.SetTrigger("Attack");
+        }
 
         UpdateAnimation();
-
-        if (Input.GetKeyDown(KeyCode.Z)){
-            animator.SetTrigger("Attack");
-        }
-
     }
 
-    void UpdateAnimation(){
+    void FixedUpdate()
+    {
+        if (velocity == Vector2.zero) return;
 
-        if(velocity != Vector2.zero){
-
-            UpdateMovement();
-            animator.SetBool("Speed", true);
-            animator.SetFloat("Horizontal", velocity.x);
-            animator.SetFloat("Vertical", velocity.y);
-
-        }
-        else {
-            animator.SetBool("Speed", false);
-        }
+        // Without the clamp, walking diagonally is 41% faster than walking straight.
+        Vector2 step = Vector2.ClampMagnitude(velocity, 1f) * movSpeed * Time.fixedDeltaTime;
+        rb.MovePosition(rb.position + step);
     }
 
-    void UpdateMovement(){
-        rb.MovePosition(rb.position + velocity * movSpeed * Time.fixedDeltaTime);
+    void UpdateAnimation()
+    {
+        bool isWalking = velocity != Vector2.zero;
+        animator.SetBool("Speed", isWalking);
+        if (!isWalking) return;
+
+        animator.SetFloat("Horizontal", velocity.x);
+        animator.SetFloat("Vertical", velocity.y);
     }
 }
