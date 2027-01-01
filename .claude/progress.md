@@ -15,3 +15,8 @@ Marks: `[ ]` to do, `[x]` in progress, `[x]` done and pushed.
   - The polish must not change how the riddles are solved (user, 2027-01-01). Same methods and order, and the Portuguese answers stay. Only the English version has English words.
 
 Details: `docs/game.md`. Not checked: the sounds by ear, and a whole game with a real keyboard.
+
+## Riddle page of level 5 on the user's own domain (2027-01-01)
+
+- [x] Copy the page to the user's website (repository MyWebsite). Checked: the live page is the same as the old one.
+- [ ] The user changes where the short link goes. The game doesn't change: it only has the short link.
